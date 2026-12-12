@@ -9,7 +9,7 @@ public class ShapeGenerator
     public ShapeGenerator(ShapeSetting settings)
     {
         this.settings = settings;
-        noiseFilter = new NoiseFilter();
+        noiseFilter = new NoiseFilter(settings.noiseSettings);
 
     }
 

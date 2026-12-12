@@ -4,4 +4,6 @@ using UnityEngine;
 public class ShapeSetting : ScriptableObject
 {
    public float planetRadius = 2f;
+   public NoiseSettings noiseSettings;
+   
 }
