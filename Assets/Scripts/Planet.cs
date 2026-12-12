@@ -5,18 +5,19 @@ public class Planet : MonoBehaviour
 {
     [Range(2, 256)]
     public int resolution = 10;
+    public bool autoUpdate = true;
     public ShapeSetting shapeSetting;
     public ColorSetting colorSetting;
     public ShapeGenerator shapeGenerator;
+
+    [HideInInspector]public bool shapeSettingsFoldout;
+    [HideInInspector]public bool colorSettingsFoldout;
 
     [SerializeField, HideInInspector]
     MeshFilter[] meshFilters;
     TerrainFace[] terrainFaces;
 
-    void OnValidate()
-    {
-        GeneratePlanet();
-    }
+
 
     void Initialize()
     {
@@ -50,14 +51,18 @@ public class Planet : MonoBehaviour
 
     public void OnColorSettingUpdated()
     {
-        Initialize();
-        GenerateColor();
+        if(autoUpdate){
+            Initialize();
+            GenerateColor();
+        }
     }
 
     public void OnShapeSettingUpdated()
-    {
-        Initialize();
-        GenerateMesh();
+    {   
+        if(autoUpdate){
+            Initialize();
+            GenerateMesh();
+        }
     }
 
     void GenerateMesh()
