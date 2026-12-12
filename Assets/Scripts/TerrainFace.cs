@@ -35,7 +35,7 @@ public class TerrainFace
                 Vector2 percent = new Vector2(x,y)/(resolution - 1);
                 Vector3 pointOnUnitCube = localUp + (percent.x - .5f)*2*axisA + (percent.y - .5f)*2*axisB;
                 vertices[index] = pointOnUnitCube;
-                index++;
+                
 
                 if(x != resolution - 1 && y != resolution -1 )
                 {
@@ -50,14 +50,14 @@ public class TerrainFace
 
 
                 }
+                index++;
 
             }
-            mesh.Clear();
-            mesh.vertices = vertices;
-            mesh.triangles = triangles;
-            mesh.RecalculateNormals();
-
         } 
+        mesh.Clear();
+        mesh.vertices = vertices;
+        mesh.triangles = triangles;
+        mesh.RecalculateNormals();
     }
 
 }
