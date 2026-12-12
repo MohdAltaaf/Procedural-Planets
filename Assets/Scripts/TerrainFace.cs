@@ -34,7 +34,8 @@ public class TerrainFace
             {
                 Vector2 percent = new Vector2(x,y)/(resolution - 1);
                 Vector3 pointOnUnitCube = localUp + (percent.x - .5f)*2*axisA + (percent.y - .5f)*2*axisB;
-                vertices[index] = pointOnUnitCube;
+                Vector3 pointOnUnitSphere = pointOnUnitCube.normalized;
+                vertices[index] = pointOnUnitSphere;
                 
 
                 if(x != resolution - 1 && y != resolution -1 )
