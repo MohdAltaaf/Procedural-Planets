@@ -1,9 +1,13 @@
+using Unity.VectorGraphics;
 using UnityEngine;
 
 public class Planet : MonoBehaviour
 {
     [Range(2, 256)]
     public int resolution = 10;
+    public ShapeSetting shapeSetting;
+    public ColorSetting colorSetting;
+    public ShapeGenerator shapeGenerator;
 
     [SerializeField, HideInInspector]
     MeshFilter[] meshFilters;
@@ -11,13 +15,12 @@ public class Planet : MonoBehaviour
 
     void OnValidate()
     {
-        Initialize();
-        GenerateMesh();
-
+        GeneratePlanet();
     }
 
     void Initialize()
     {
+        shapeGenerator = new ShapeGenerator(shapeSetting);
         if(meshFilters == null || meshFilters.Length == 0)
             meshFilters = new MeshFilter[6];
 
@@ -34,8 +37,27 @@ public class Planet : MonoBehaviour
                 meshFilters[i] = meshObj.AddComponent<MeshFilter>();
                 meshFilters[i].sharedMesh = new Mesh();
             }
-            terrainFaces[i] = new TerrainFace(meshFilters[i].sharedMesh, resolution, directions[i]);
+            terrainFaces[i] = new TerrainFace(shapeGenerator, meshFilters[i].sharedMesh, resolution, directions[i]);
         }
+    }
+    public void GeneratePlanet()
+    {
+        Initialize();
+        GenerateMesh();
+        GenerateColor();
+
+    }
+
+    public void OnColorSettingUpdated()
+    {
+        Initialize();
+        GenerateColor();
+    }
+
+    public void OnShapeSettingUpdated()
+    {
+        Initialize();
+        GenerateMesh();
     }
 
     void GenerateMesh()
@@ -46,4 +68,14 @@ public class Planet : MonoBehaviour
 
         }
     }
+
+    void GenerateColor()
+    {
+        foreach(MeshFilter m in meshFilters)
+        {
+            m.GetComponent<MeshRenderer>().sharedMaterial.color = colorSetting.planetColor;
+        }
+    }
+
+   
 }
