@@ -3,15 +3,19 @@ using UnityEngine;
 public class ShapeGenerator 
 {
     ShapeSetting settings;
+    NoiseFilter noiseFilter;
+
 
     public ShapeGenerator(ShapeSetting settings)
     {
         this.settings = settings;
+        noiseFilter = new NoiseFilter();
 
     }
 
     public Vector3 CalculatePointOnPlanet(Vector3 pointOnUnitSphere)
     {
-        return pointOnUnitSphere * settings.planetRadius;
+        float elevation = noiseFilter.Evaluate(pointOnUnitSphere);
+        return pointOnUnitSphere * settings.planetRadius * (1 + elevation);
     }
 }
