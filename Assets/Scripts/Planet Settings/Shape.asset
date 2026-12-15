@@ -12,8 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3cbe01d4b8ad8374aa1dc2a5aed96154, type: 3}
   m_Name: Shape
   m_EditorClassIdentifier: Assembly-CSharp::ShapeSetting
-  planetRadius: 4.54
+  planetRadius: 41.15
   noiseSettings:
-    strength: 1
-    roughness: 1
+    strength: 0.76
+    numLayers: 4
+    baseRoughness: 0.25
+    roughness: 2.33
+    persistence: 0.7
     centre: {x: 0, y: 0, z: 0}
+    minValue: 0
