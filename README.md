@@ -21,7 +21,7 @@ A problem I was stuck for quite some time was the UI, it just wasnt behaving and
 
 
 ## How to use it: 
-Heres the web playable link for it: 
+Heres the web playable link for it: https://ksfdev.itch.io/procedural-planet-generator
 just go and fiddle around with the parameters!!
 
 
